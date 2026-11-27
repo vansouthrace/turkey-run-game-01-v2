@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Feathered Fugitive — a turkey escapes Thanksgiving dinner across 6 stages, dodging ovens, carving knives and a guard dog while Farmer Gus gives chase.">
+<title>Feathered Fugitive — The Great Thanksgiving Escape</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="960" height="540"></canvas>
+
+  <div id="hud" class="hidden">
+    <div class="hud-left">
+      <div class="hud-chip" id="hud-score">SCORE 0</div>
+      <div class="hud-chip" id="hud-distance">0 m</div>
+      <div class="hud-chip" id="hud-lives">♥♥♥</div>
+    </div>
+    <div class="hud-mid">
+      <div id="hud-stage">STAGE 1 · FARMYARD DAWN</div>
+      <div id="stage-bar"><div id="stage-fill"></div></div>
+    </div>
+    <div class="hud-right">
+      <div id="danger-label">FARMER</div>
+      <div id="danger-bar"><div id="danger-fill"></div></div>
+      <div id="hud-powers"></div>
+    </div>
+  </div>
+
+  <div id="banner" class="hidden"></div>
+
+  <div id="title-screen" class="overlay">
+    <div class="panel">
+      <div class="kicker">A THANKSGIVING ESCAPE</div>
+      <h1>FEATHERED<br>FUGITIVE</h1>
+      <p class="tagline">Thanksgiving is coming. The oven is hot, the carving knife is
+      sharp, and Farmer Gus is right behind you. Run, dodge, gobble —
+      and don't become dinner.</p>
+      <div class="howto">
+        <div><b>SPACE / CLICK</b> jump (twice = double jump)</div>
+        <div><b>↓ / S</b> duck under flying knives</div>
+        <div><b>SHIFT / X</b> dash burst</div>
+        <div><b>P</b> pause &nbsp;·&nbsp; <b>M</b> mute</div>
+      </div>
+      <button id="start-btn" class="big-btn">▶ &nbsp;START THE ESCAPE</button>
+      <p class="tiny">6 stages · Farmyard → Barn → Cornfield → Orchard → Kitchen → Forest Freedom.<br>
+      Grab corn, golden feathers, aprons and straw decoys. Beware the guard dog.</p>
+    </div>
+  </div>
+
+  <div id="end-screen" class="overlay hidden">
+    <div class="panel">
+      <div class="kicker" id="end-kicker">CAUGHT!</div>
+      <h1 id="end-title">DINNER IS SERVED</h1>
+      <p class="tagline" id="end-text">Farmer Gus got you. The oven wins this time.</p>
+      <div id="end-stats" class="stats"></div>
+      <button id="restart-btn" class="big-btn">↻ &nbsp;RUN AGAIN</button>
+      <p class="tiny">Press <b>R</b> or click the button to restart.</p>
+    </div>
+  </div>
+
+  <div id="pause-screen" class="overlay hidden">
+    <div class="panel">
+      <h1>PAUSED</h1>
+      <p class="tagline">The turkey is catching its breath. Farmer Gus waits for no bird.</p>
+      <button id="resume-btn" class="big-btn">▶ &nbsp;RESUME</button>
+    </div>
+  </div>
+
+  <div id="touch-controls">
+    <button id="btn-jump" aria-label="Jump">▲ JUMP</button>
+    <button id="btn-duck" aria-label="Duck">▼ DUCK</button>
+    <button id="btn-dash" aria-label="Dash">» DASH</button>
+  </div>
+</div>
+<script src="src/config.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/input.js"></script>
+<script src="src/world.js"></script>
+<script src="src/render.js"></script>
+<script src="src/shots.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
